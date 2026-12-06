@@ -1,0 +1,45 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        # 3.9 is pinned to ubuntu-22.04 because newer runner images no longer
+        # ship that interpreter, and 3.9 is the floor the scanner claims to
+        # support. A claim nothing tests is not a claim.
+        include:
+          - os: ubuntu-22.04
+            python-version: "3.9"
+          - os: ubuntu-latest
+            python-version: "3.12"
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install development dependencies
+        run: python -m pip install --upgrade pip && pip install -r requirements.txt
+
+      - name: Run the test suite
+        run: python -m pytest tests/ -q
+
+      - name: Reproduce the published scores
+        run: python src/grade.py --detail
+
+      - name: Check the tests still bite
+        run: python tools/mutate.py
+
+      - name: Scan this repository with itself
+        # The scanner has to survive being pointed at its own source, which
+        # contains every algorithm name it looks for.
+        run: python src/cli.py . --show 2

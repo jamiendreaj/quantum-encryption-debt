@@ -243,10 +243,14 @@ python -m venv .venv && .venv/bin/pip install -r requirements.txt
 ```
 
 `tools/mutate.py` breaks one guarded fact at a time and checks the suite
-notices: it reclassifies Ed25519 as post-quantum, moves the 2035 date, deletes
-a detection pattern, falsifies the published F1 on disk, and seven others.
-Currently 10 of 10 are caught. It found one test that passed with the thing it
-guarded deleted, which is the only reason that test is now worth having.
+notices. It reclassifies Ed25519 as post-quantum, moves the 2035 date, deletes
+a detection pattern, falsifies the published F1 on disk, and reverts each of
+the five parser fixes listed above. Currently **16 of 16 are caught**.
+
+It has twice found a guard nothing was testing: one test passed with the thing
+it guarded deleted, and one mutation exposed that the first version of this
+script silently reverted uncommitted work, which is why it now refuses to run
+on a dirty tree.
 
 ## What this does not do
 
