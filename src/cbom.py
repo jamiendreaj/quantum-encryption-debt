@@ -130,7 +130,7 @@ def build(findings, taxonomy, root, tool_version):
             "tools": {
                 "components": [{
                     "type": "application",
-                    "name": "old-locks",
+                    "name": "quantum-encryption-debt",
                     "version": tool_version,
                 }]
             },
@@ -140,10 +140,10 @@ def build(findings, taxonomy, root, tool_version):
                 "name": root_name,
             },
             "properties": [
-                {"name": "old-locks:classification-source", "value": taxonomy.source["document"]},
-                {"name": "old-locks:classification-status", "value": "%s, %s" % (
+                {"name": "quantum-encryption-debt:classification-source", "value": taxonomy.source["document"]},
+                {"name": "quantum-encryption-debt:classification-status", "value": "%s, %s" % (
                     taxonomy.source["status"], taxonomy.source["date_published"])},
-                {"name": "old-locks:classification-url", "value": taxonomy.source["landing_page"]},
+                {"name": "quantum-encryption-debt:classification-url", "value": taxonomy.source["landing_page"]},
             ],
         },
         "components": components,

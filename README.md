@@ -1,7 +1,9 @@
-# old-locks
+# quantum-encryption-debt
 
-Finds the encryption a codebase will have to replace, and says so against a
-published standard instead of an opinion.
+Every codebase carries encryption debt: the algorithms a quantum computer
+breaks, which NIST stops allowing after 2030. This finds yours, counts it, and
+names what to replace each one with, against a published standard rather than
+an opinion.
 
 In December 2026 the NSA told organisations to move faster to post-quantum
 encryption, Cloudflare's CEO said to treat RSA and elliptic-curve cryptography
@@ -14,7 +16,7 @@ replacement algorithms already exist as US federal standards. The hard part,
 and the part almost nobody has done, is finding out what you currently have.
 
 ```
-$ old-locks ./paramiko
+$ quantum-encryption-debt ./paramiko
 scanned paramiko -- 70 source files, 149 findings
 classified against NIST IR 8547, Transition to Post-Quantum Cryptography Standards (Final, October 2026)
 
@@ -167,7 +169,7 @@ an auditor or a federal programme actually asks for, and CycloneDX 1.6 added
 cryptographic assets for exactly this purpose.
 
 ```
-$ old-locks ./my-service --cbom crypto.json
+$ quantum-encryption-debt ./my-service --cbom crypto.json
 wrote crypto.json -- 9 cryptographic assets, validates against CycloneDX 1.6
 ```
 
@@ -211,8 +213,8 @@ code. More findings and fewer of them prose, in the same pass.
 Python 3.9 or newer. The scanner itself needs nothing but the standard library.
 
 ```
-git clone https://github.com/jamiendreaj/old-locks
-cd old-locks
+git clone https://github.com/jamiendreaj/quantum-encryption-debt
+cd quantum-encryption-debt
 python src/cli.py /path/to/repo                       # report, parser arm
 python src/cli.py /path/to/repo --arm grep            # the baseline, to compare
 python src/cli.py /path/to/repo --show 3              # with example lines

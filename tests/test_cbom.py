@@ -89,8 +89,8 @@ def test_cbom_is_deterministic_so_two_runs_can_be_diffed():
 def test_the_cbom_records_where_its_classification_came_from():
     bom = cbom_mod.build(corpus_findings(), T, REPO / "corpus", "test")
     props = {p["name"]: p["value"] for p in bom["metadata"]["properties"]}
-    assert "NIST IR 8547" in props["old-locks:classification-source"]
-    assert props["old-locks:classification-url"].startswith("https://csrc.nist.gov/")
+    assert "NIST IR 8547" in props["quantum-encryption-debt:classification-source"]
+    assert props["quantum-encryption-debt:classification-url"].startswith("https://csrc.nist.gov/")
 
 
 def test_every_component_carries_evidence():

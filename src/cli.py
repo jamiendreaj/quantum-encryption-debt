@@ -1,4 +1,4 @@
-"""old-locks: find the encryption a codebase will have to replace."""
+"""quantum-encryption-debt: find the encryption a codebase will have to replace."""
 import argparse
 import json
 import pathlib
@@ -74,7 +74,7 @@ def report(findings, files_scanned, taxonomy, root, show_lines, arm, fell_back):
         by_status.setdefault(taxonomy.status_of(f.family), []).append(f)
 
     out = []
-    out.append("old-locks %s" % VERSION)
+    out.append("quantum-encryption-debt %s" % VERSION)
     out.append("scanned %s -- %d source files, %d findings"
                % (pathlib.Path(root).resolve().name, files_scanned, len(findings)))
     out.append("classified against %s (%s, %s)"
@@ -137,7 +137,7 @@ def report(findings, files_scanned, taxonomy, root, show_lines, arm, fell_back):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(
-        prog="old-locks",
+        prog="quantum-encryption-debt",
         description="Find the encryption a codebase will have to replace, "
                     "classified against NIST IR 8547.")
     ap.add_argument("path", help="repository or directory to scan")
@@ -177,7 +177,7 @@ def main(argv=None):
 
     if args.json_out:
         pathlib.Path(args.json_out).write_text(json.dumps(
-            {"tool": "old-locks", "version": VERSION, "arm": args.arm,
+            {"tool": "quantum-encryption-debt", "version": VERSION, "arm": args.arm,
              "files_scanned": files_scanned,
              "files_not_parsed": [l for l, _ in fell_back],
              "findings": [f.as_dict() for f in findings]}, indent=2))
