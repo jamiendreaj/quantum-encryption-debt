@@ -22,6 +22,9 @@ LABELS = grade_mod.load_labels()
 PUBLISHED = {
     "grep": {"precision": 0.846, "recall": 0.880, "f1": 0.863},
     "ast": {"precision": 1.000, "recall": 1.000, "f1": 1.000},
+    "llm:claude-haiku-5-5": {"precision": 1.000, "recall": 1.000, "f1": 1.000},
+    "llm:claude-sonnet-5-5": {"precision": 1.000, "recall": 1.000, "f1": 1.000},
+    "llm:claude-opus-5-5": {"precision": 1.000, "recall": 1.000, "f1": 1.000},
 }
 TOLERANCE = 0.002
 
@@ -45,6 +48,47 @@ def test_the_parser_arm_beats_the_cheap_arm():
     in the README is wrong and has to change."""
     r = scores()
     assert r["ast"]["f1"] > r["grep"]["f1"]
+
+
+def test_no_paid_model_beats_the_free_parser():
+    """The headline finding, and the written prediction it confirmed.
+
+    Paying bought no accuracy on this corpus. If a model ever does beat the
+    parser here, that is a result worth publishing and this guard should fail
+    loudly rather than let it pass unnoticed.
+    """
+    r = scores()
+    for arm in r:
+        if arm.startswith("llm:"):
+            assert r[arm]["f1"] <= r["ast"]["f1"] + 1e-9, (
+                "%s now beats the free parser (%.4f vs %.4f). That is a real "
+                "finding: re-publish it instead of silencing this test."
+                % (arm, r[arm]["f1"], r["ast"]["f1"]))
+
+
+def test_the_model_arms_never_call_the_api_during_grading():
+    """Grading reads cached responses. A test suite that could spend money on
+    every run is a test suite nobody runs."""
+    import scan_llm
+    assert scan_llm.scan_text.__doc__ and "never calls the API" in scan_llm.scan_text.__doc__
+    missing = [rel for rel in LABELS["files"]
+               if scan_llm.load_cached("claude-opus-5-5", rel) is None]
+    assert not missing, "no cached response for %s" % missing
+
+
+def test_the_corpus_can_no_longer_separate_the_arms():
+    """Four arms tie at 1.000, so the corpus is exhausted as a discriminator.
+
+    This is stated as a limitation rather than a win, and this guard keeps the
+    README from quietly dropping it while the tie stands.
+    """
+    r = scores()
+    perfect = [a for a, v in r.items() if v["f1"] >= 1.0]
+    if len(perfect) > 1:
+        readme = (REPO / "README.md").read_text().lower()
+        assert "exhausted" in readme or "cannot separate" in readme or "too easy" in readme, (
+            "%d arms tie at 1.000 and the README no longer says the corpus "
+            "cannot separate them" % len(perfect))
 
 
 def test_the_perfect_score_is_treated_as_a_warning_not_a_result():

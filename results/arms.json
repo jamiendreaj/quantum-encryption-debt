@@ -15,11 +15,14 @@
       "true_positives": 22,
       "false_positives": 4,
       "false_negatives": 3,
+      "neutral_hits": 0,
       "precision": 0.8462,
       "recall": 0.88,
       "f1": 0.8627,
       "false_positives_on_decoy_lines": 4,
-      "unparsed_files": []
+      "unparsed_files": [],
+      "cost_usd": null,
+      "seconds_for_corpus": 0.0023
     },
     "ast": {
       "found": 25,
@@ -27,11 +30,62 @@
       "true_positives": 25,
       "false_positives": 0,
       "false_negatives": 0,
+      "neutral_hits": 0,
       "precision": 1.0,
       "recall": 1.0,
       "f1": 1.0,
       "false_positives_on_decoy_lines": 0,
-      "unparsed_files": []
+      "unparsed_files": [],
+      "cost_usd": null,
+      "seconds_for_corpus": 0.0016
+    },
+    "llm:claude-haiku-5-5": {
+      "found": 31,
+      "truth": 25,
+      "true_positives": 25,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "neutral_hits": 10,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "false_positives_on_decoy_lines": 0,
+      "unparsed_files": [],
+      "cost_usd": 0.003311,
+      "invented_families": [],
+      "seconds_for_corpus": 26.236
+    },
+    "llm:claude-sonnet-5-5": {
+      "found": 35,
+      "truth": 25,
+      "true_positives": 25,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "neutral_hits": 10,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "false_positives_on_decoy_lines": 0,
+      "unparsed_files": [],
+      "cost_usd": 0.038814,
+      "invented_families": [],
+      "seconds_for_corpus": 22.255
+    },
+    "llm:claude-opus-5-5": {
+      "found": 26,
+      "truth": 25,
+      "true_positives": 25,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "neutral_hits": 1,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "false_positives_on_decoy_lines": 0,
+      "unparsed_files": [],
+      "cost_usd": 0.059648,
+      "invented_families": [],
+      "seconds_for_corpus": 19.888
     }
   }
 }

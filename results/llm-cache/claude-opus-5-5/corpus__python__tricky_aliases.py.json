@@ -1,0 +1,43 @@
+{
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "path": "corpus/python/tricky_aliases.py",
+  "stop_reason": "end_turn",
+  "usage": {
+    "input_tokens": 1717,
+    "output_tokens": 576
+  },
+  "seconds": 6.07,
+  "findings": [
+    {
+      "line": 6,
+      "family": "rsa-sig",
+      "why": "Imports the RSA module under the alias _pk. Its later use is key generation only, so signature vs key-establishment is a judgement call; rsa-sig was chosen."
+    },
+    {
+      "line": 13,
+      "family": "rsa-sig",
+      "why": "Calls _pk.generate_private_key, which is rsa.generate_private_key through the alias, to create a 2048-bit RSA key."
+    },
+    {
+      "line": 7,
+      "family": "ecdsa",
+      "why": "Imports the elliptic-curve module under the alias curve. EC private keys like this are usually used for ECDSA, though ECDH is possible."
+    },
+    {
+      "line": 17,
+      "family": "ecdsa",
+      "why": "Generates a P-384 EC private key through the curve alias. Assumed to be for signing, though ECDH is possible."
+    },
+    {
+      "line": 8,
+      "family": "sha1",
+      "why": "Imports hashlib.sha1 under the alias legacy_digest."
+    },
+    {
+      "line": 21,
+      "family": "sha1",
+      "why": "Calls legacy_digest, which is hashlib.sha1, to compute the fingerprint."
+    }
+  ]
+}

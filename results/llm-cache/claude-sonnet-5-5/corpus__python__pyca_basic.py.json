@@ -1,0 +1,88 @@
+{
+  "model": "claude-sonnet-5-5",
+  "effort": "high",
+  "path": "corpus/python/pyca_basic.py",
+  "stop_reason": "end_turn",
+  "usage": {
+    "input_tokens": 1520,
+    "output_tokens": 1170
+  },
+  "seconds": 8.459,
+  "findings": [
+    {
+      "line": 4,
+      "family": "ecdh",
+      "why": "Imports ec and x25519, which introduce elliptic-curve key agreement."
+    },
+    {
+      "line": 4,
+      "family": "ecdsa",
+      "why": "Imports the ec module, which provides ECDSA."
+    },
+    {
+      "line": 4,
+      "family": "eddsa",
+      "why": "Imports the ed25519 module."
+    },
+    {
+      "line": 4,
+      "family": "rsa-sig",
+      "why": "Imports the rsa module, which can be used for signatures."
+    },
+    {
+      "line": 4,
+      "family": "rsa-keyest",
+      "why": "Imports the rsa module, which can be used for key establishment."
+    },
+    {
+      "line": 5,
+      "family": "aes",
+      "why": "Imports AESGCM."
+    },
+    {
+      "line": 9,
+      "family": "rsa-sig",
+      "why": "Generates an RSA key that can be used for signing."
+    },
+    {
+      "line": 9,
+      "family": "rsa-keyest",
+      "why": "Generates an RSA key that can be used for key establishment."
+    },
+    {
+      "line": 13,
+      "family": "ecdsa",
+      "why": "Generates an EC key on SECP256R1, usable for ECDSA."
+    },
+    {
+      "line": 13,
+      "family": "ecdh",
+      "why": "Generates an EC key on SECP256R1, usable for ECDH."
+    },
+    {
+      "line": 17,
+      "family": "ecdsa",
+      "why": "Signs with ec.ECDSA."
+    },
+    {
+      "line": 17,
+      "family": "sha2",
+      "why": "Uses hashes.SHA256."
+    },
+    {
+      "line": 21,
+      "family": "eddsa",
+      "why": "Generates an Ed25519 private key."
+    },
+    {
+      "line": 29,
+      "family": "ecdh",
+      "why": "Generates an X25519 private key, used for ECDH."
+    },
+    {
+      "line": 33,
+      "family": "aes",
+      "why": "Encrypts with AESGCM."
+    }
+  ]
+}

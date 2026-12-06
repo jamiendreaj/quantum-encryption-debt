@@ -1,0 +1,73 @@
+{
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "path": "corpus/python/pyca_basic.py",
+  "stop_reason": "end_turn",
+  "usage": {
+    "input_tokens": 1520,
+    "output_tokens": 782
+  },
+  "seconds": 7.429,
+  "findings": [
+    {
+      "line": 4,
+      "family": "ecdsa",
+      "why": "Imports the ec module, which is used for ECDSA signing on line 17."
+    },
+    {
+      "line": 4,
+      "family": "eddsa",
+      "why": "Imports the ed25519 module (EdDSA)."
+    },
+    {
+      "line": 4,
+      "family": "rsa-sig",
+      "why": "Imports the rsa asymmetric module. Its later use is unspecified, so it is classified as signature use."
+    },
+    {
+      "line": 4,
+      "family": "ecdh",
+      "why": "Imports the x25519 module (elliptic-curve key agreement)."
+    },
+    {
+      "line": 5,
+      "family": "aes",
+      "why": "Imports the AESGCM cipher."
+    },
+    {
+      "line": 9,
+      "family": "rsa-sig",
+      "why": "Generates an RSA private key. Signature use is assumed."
+    },
+    {
+      "line": 13,
+      "family": "ecdsa",
+      "why": "Generates an EC P-256 key that is used for ECDSA signing."
+    },
+    {
+      "line": 17,
+      "family": "ecdsa",
+      "why": "Signs with ec.ECDSA."
+    },
+    {
+      "line": 17,
+      "family": "sha2",
+      "why": "Uses hashes.SHA256."
+    },
+    {
+      "line": 21,
+      "family": "eddsa",
+      "why": "Generates an Ed25519 private key."
+    },
+    {
+      "line": 29,
+      "family": "ecdh",
+      "why": "Generates an X25519 private key for key exchange."
+    },
+    {
+      "line": 33,
+      "family": "aes",
+      "why": "Encrypts with AESGCM."
+    }
+  ]
+}

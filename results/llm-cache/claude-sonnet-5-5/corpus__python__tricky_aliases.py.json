@@ -1,0 +1,63 @@
+{
+  "model": "claude-sonnet-5-5",
+  "effort": "high",
+  "path": "corpus/python/tricky_aliases.py",
+  "stop_reason": "end_turn",
+  "usage": {
+    "input_tokens": 1717,
+    "output_tokens": 823
+  },
+  "seconds": 6.524,
+  "findings": [
+    {
+      "line": 6,
+      "family": "rsa-keyest",
+      "why": "Imports the RSA module under the alias _pk"
+    },
+    {
+      "line": 6,
+      "family": "rsa-sig",
+      "why": "Imports the RSA module under the alias _pk"
+    },
+    {
+      "line": 7,
+      "family": "ecdh",
+      "why": "Imports the elliptic curve module under the alias curve"
+    },
+    {
+      "line": 7,
+      "family": "ecdsa",
+      "why": "Imports the elliptic curve module under the alias curve"
+    },
+    {
+      "line": 8,
+      "family": "sha1",
+      "why": "Imports hashlib.sha1 under the alias legacy_digest"
+    },
+    {
+      "line": 13,
+      "family": "rsa-keyest",
+      "why": "Generates an RSA private key through the _pk alias"
+    },
+    {
+      "line": 13,
+      "family": "rsa-sig",
+      "why": "Generates an RSA private key through the _pk alias"
+    },
+    {
+      "line": 17,
+      "family": "ecdh",
+      "why": "Generates an EC private key on SECP384R1 through the curve alias"
+    },
+    {
+      "line": 17,
+      "family": "ecdsa",
+      "why": "Generates an EC private key on SECP384R1 through the curve alias"
+    },
+    {
+      "line": 21,
+      "family": "sha1",
+      "why": "Calls legacy_digest, an alias of hashlib.sha1"
+    }
+  ]
+}

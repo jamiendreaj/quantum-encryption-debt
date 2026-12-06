@@ -1,0 +1,53 @@
+{
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "path": "corpus/javascript/node_crypto.js",
+  "stop_reason": "end_turn",
+  "usage": {
+    "input_tokens": 1540,
+    "output_tokens": 669
+  },
+  "seconds": 6.389,
+  "findings": [
+    {
+      "line": 7,
+      "family": "rsa-sig",
+      "why": "generateKeyPairSync('rsa') generates an RSA key pair."
+    },
+    {
+      "line": 11,
+      "family": "ecdsa",
+      "why": "generateKeyPairSync('ec') on curve P-256 generates an elliptic-curve key pair, typically used for ECDSA."
+    },
+    {
+      "line": 15,
+      "family": "eddsa",
+      "why": "generateKeyPairSync('ed25519') generates an Ed25519 (EdDSA) key pair."
+    },
+    {
+      "line": 19,
+      "family": "ecdh",
+      "why": "createECDH('prime256v1') sets up elliptic-curve Diffie-Hellman key agreement."
+    },
+    {
+      "line": 23,
+      "family": "sha1",
+      "why": "createHash('sha1') computes a SHA-1 digest."
+    },
+    {
+      "line": 27,
+      "family": "sha2",
+      "why": "createHash('sha256') computes a SHA-256 digest."
+    },
+    {
+      "line": 32,
+      "family": "rsa-sig",
+      "why": "The JWT algorithm RS256 is an RSA PKCS#1 v1.5 signature."
+    },
+    {
+      "line": 32,
+      "family": "sha2",
+      "why": "RS256 signs over a SHA-256 hash."
+    }
+  ]
+}

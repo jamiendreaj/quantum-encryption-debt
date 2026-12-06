@@ -1,0 +1,88 @@
+{
+  "model": "claude-haiku-5-5",
+  "effort": "high",
+  "path": "corpus/python/pyca_basic.py",
+  "stop_reason": "end_turn",
+  "usage": {
+    "input_tokens": 1520,
+    "output_tokens": 2719
+  },
+  "seconds": 11.509,
+  "findings": [
+    {
+      "line": 4,
+      "family": "eddsa",
+      "why": "Imports the ed25519 module, which provides Ed25519 (EdDSA)."
+    },
+    {
+      "line": 4,
+      "family": "ecdh",
+      "why": "Imports the x25519 module, which provides X25519 (ECDH key agreement)."
+    },
+    {
+      "line": 4,
+      "family": "ecdsa",
+      "why": "Imports the ec module, which provides elliptic-curve keys used for ECDSA and ECDH."
+    },
+    {
+      "line": 4,
+      "family": "rsa-keyest",
+      "why": "Imports the rsa module, which provides RSA keys usable for key establishment."
+    },
+    {
+      "line": 4,
+      "family": "rsa-sig",
+      "why": "Imports the rsa module, which provides RSA keys usable for signatures."
+    },
+    {
+      "line": 5,
+      "family": "aes",
+      "why": "Imports AESGCM, an AES block-cipher mode."
+    },
+    {
+      "line": 9,
+      "family": "rsa-keyest",
+      "why": "rsa.generate_private_key creates an RSA key that may be used for key establishment."
+    },
+    {
+      "line": 9,
+      "family": "rsa-sig",
+      "why": "rsa.generate_private_key creates an RSA key that may be used for signatures."
+    },
+    {
+      "line": 13,
+      "family": "ecdh",
+      "why": "ec.generate_private_key with SECP256R1 creates an elliptic-curve key that may be used for ECDH."
+    },
+    {
+      "line": 13,
+      "family": "ecdsa",
+      "why": "ec.generate_private_key with SECP256R1 creates an elliptic-curve key that may be used for ECDSA."
+    },
+    {
+      "line": 17,
+      "family": "ecdsa",
+      "why": "key.sign with ec.ECDSA performs an ECDSA signature."
+    },
+    {
+      "line": 17,
+      "family": "sha2",
+      "why": "hashes.SHA256 is the SHA-256 hash used for the ECDSA signature."
+    },
+    {
+      "line": 21,
+      "family": "eddsa",
+      "why": "Ed25519PrivateKey.generate creates an Ed25519 (EdDSA) key."
+    },
+    {
+      "line": 29,
+      "family": "ecdh",
+      "why": "X25519PrivateKey.generate creates an X25519 (ECDH) key."
+    },
+    {
+      "line": 33,
+      "family": "aes",
+      "why": "AESGCM(key).encrypt performs AES-GCM encryption."
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "model": "claude-haiku-5-5",
+  "effort": "high",
+  "path": "corpus/python/tricky_aliases.py",
+  "stop_reason": "end_turn",
+  "usage": {
+    "input_tokens": 1717,
+    "output_tokens": 1343
+  },
+  "seconds": 6.208,
+  "findings": [
+    {
+      "line": 6,
+      "family": "rsa-keyest",
+      "why": "Imports the cryptography RSA module under the alias _pk, which introduces RSA."
+    },
+    {
+      "line": 7,
+      "family": "ecdh",
+      "why": "Imports the cryptography elliptic-curve module under the alias curve, which introduces EC key establishment."
+    },
+    {
+      "line": 8,
+      "family": "sha1",
+      "why": "Imports hashlib.sha1 under the alias legacy_digest, which introduces SHA-1."
+    },
+    {
+      "line": 13,
+      "family": "rsa-keyest",
+      "why": "Calls _pk.generate_private_key with a 2048-bit key size, which generates an RSA key through the aliased import."
+    },
+    {
+      "line": 17,
+      "family": "ecdh",
+      "why": "Calls curve.generate_private_key with SECP384R1(), which generates an elliptic-curve key through the aliased import."
+    },
+    {
+      "line": 21,
+      "family": "sha1",
+      "why": "Calls legacy_digest(blob), which is the aliased hashlib.sha1 and computes a SHA-1 digest."
+    }
+  ]
+}

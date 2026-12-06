@@ -148,18 +148,65 @@ That is the argument for keeping the baseline rather than deleting it once
 something better exists, and each one now has a regression test in
 [`tests/test_ast_arm.py`](tests/test_ast_arm.py).
 
-### Arm 3, the model, not built yet
+### Arm 3, the model: paying bought nothing
 
-Same corpus, same scoreboard, plus a real cost per thousand files, so "is a
-model worth it over text search" gets an answer with a number attached.
+All three frontier models were run over the same corpus, at high effort so a
+loss could not be blamed on a cheap setting, with every cost read from token
+counts times list prices rather than estimated.
 
-The prediction, written down first: on a corpus this size the model will not
-beat the parser, because the parser is exactly correct on resolvable names and
-a model cannot be more than exactly correct. It should win only where static
-resolution is impossible, which is the limitation listed below, where crypto is
-reached through a project's own wrapper and the algorithm is chosen elsewhere.
-If a model does beat the parser on resolvable names, that is a bug in the
-parser rather than a win for the model, and it goes here with the reason.
+| arm | precision | recall | F1 | cost | time for the corpus |
+|---|---|---|---|---|---|
+| grep, text search | 0.846 | 0.880 | 0.863 | free | 0.0023 s |
+| **parser** | **1.000** | **1.000** | **1.000** | **free** | **0.0016 s** |
+| Claude Haiku 5.5 | 1.000 | 1.000 | 1.000 | $0.0033 | 26.2 s |
+| Claude Sonnet 5.5 | 1.000 | 1.000 | 1.000 | $0.0388 | 22.3 s |
+| Claude Opus 5.5 | 1.000 | 1.000 | 1.000 | $0.0596 | 19.9 s |
+
+**Four arms tie at 1.000.** No model beat the free parser, which is what the
+prediction above said would happen and the reason it was written down first.
+The parser is about **12,000 times faster** and costs nothing.
+
+Two secondary results worth more than the headline:
+
+- **Haiku matched Opus at one eighteenth the cost.** If a model is used for
+  this job, the expensive one bought nothing over the cheap one.
+- **The tie means the corpus is exhausted, not that the problem is solved.**
+  Five arms and only one of them separable is a measurement that has run out
+  of resolution. The next useful step is a harder corpus, not a better arm.
+
+Reproduce the free arms with `python src/grade.py --detail`. The model arm's
+responses are cached in [`results/llm-cache/`](results/llm-cache/), so grading,
+the tests and CI read from disk and never spend money; re-running it costs
+about ten cents in total and needs `python src/run_llm.py`.
+
+### The model arm found a bug in the ground truth
+
+This is the part that changed the project rather than just scoring it.
+
+On the first grading pass the models looked bad: Haiku 0.750, Sonnet 0.833,
+Opus 0.980, all three below the free parser. Every one of their "errors" was
+then checked by hand, and they were not errors:
+
+- They reported **RSA key-establishment** where the corpus labelled only RSA
+  signature. But `rsa.generate_private_key()` makes a key that can do either,
+  and in `pyca_basic.py` the key is never used for either, so nothing on that
+  line settles it.
+- They reported **ECDH** where the corpus labelled only ECDSA. In the same
+  file the EC key is used to sign on line 17 **and** to agree on line 25, so
+  both families are genuinely present.
+- Opus's single remaining error was reporting **SHA-2** on the line
+  `algorithm: 'RS256'`. RS256 *is* RSASSA-PKCS1-v1_5 with SHA-256
+  ([RFC 7518 §3.1](https://www.rfc-editor.org/rfc/rfc7518#section-3.1)), so
+  SHA-2 is on that line and the corpus was wrong to penalise it.
+
+The corpus now carries **alternates**: where a line genuinely serves two
+families, reporting either satisfies it and reporting both is not penalised.
+Both members of each pair are quantum-vulnerable on the same NIST timeline, so
+the migration answer is identical either way.
+
+The honest reading: an under-specified corpus was flattering the two arms whose
+rules it was written alongside. The paid arm was the only thing that caught it,
+and that is worth more than the ten cents it cost.
 
 ## Output: a CycloneDX 1.6 CBOM
 

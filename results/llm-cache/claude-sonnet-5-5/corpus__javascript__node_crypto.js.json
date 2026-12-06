@@ -1,0 +1,63 @@
+{
+  "model": "claude-sonnet-5-5",
+  "effort": "high",
+  "path": "corpus/javascript/node_crypto.js",
+  "stop_reason": "end_turn",
+  "usage": {
+    "input_tokens": 1540,
+    "output_tokens": 933
+  },
+  "seconds": 7.272,
+  "findings": [
+    {
+      "line": 7,
+      "family": "rsa-keyest",
+      "why": "generateKeyPairSync('rsa') creates an RSA key pair, which can be used for key establishment"
+    },
+    {
+      "line": 7,
+      "family": "rsa-sig",
+      "why": "generateKeyPairSync('rsa') creates an RSA key pair, which can be used for signatures"
+    },
+    {
+      "line": 11,
+      "family": "ecdsa",
+      "why": "generateKeyPairSync('ec') with P-256 creates an EC key pair usable for ECDSA"
+    },
+    {
+      "line": 11,
+      "family": "ecdh",
+      "why": "generateKeyPairSync('ec') with P-256 creates an EC key pair usable for ECDH"
+    },
+    {
+      "line": 15,
+      "family": "eddsa",
+      "why": "generateKeyPairSync('ed25519') generates an Ed25519 (EdDSA) key pair"
+    },
+    {
+      "line": 19,
+      "family": "ecdh",
+      "why": "crypto.createECDH('prime256v1') creates an ECDH key agreement object"
+    },
+    {
+      "line": 23,
+      "family": "sha1",
+      "why": "createHash('sha1') computes a SHA-1 digest"
+    },
+    {
+      "line": 27,
+      "family": "sha2",
+      "why": "createHash('sha256') computes a SHA-256 (SHA-2) digest"
+    },
+    {
+      "line": 32,
+      "family": "rsa-sig",
+      "why": "algorithm 'RS256' is an RSA PKCS#1 v1.5 signature"
+    },
+    {
+      "line": 32,
+      "family": "sha2",
+      "why": "RS256 uses SHA-256 as its hash"
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "model": "claude-haiku-5-5",
+  "effort": "high",
+  "path": "corpus/javascript/node_crypto.js",
+  "stop_reason": "end_turn",
+  "usage": {
+    "input_tokens": 1540,
+    "output_tokens": 1604
+  },
+  "seconds": 8.519,
+  "findings": [
+    {
+      "line": 7,
+      "family": "rsa-keyest",
+      "why": "generateKeyPairSync('rsa') with modulusLength 3072 generates an RSA key pair that can be used for key establishment."
+    },
+    {
+      "line": 7,
+      "family": "rsa-sig",
+      "why": "generateKeyPairSync('rsa') with modulusLength 3072 generates an RSA key pair that can be used for signatures."
+    },
+    {
+      "line": 11,
+      "family": "ecdsa",
+      "why": "generateKeyPairSync('ec') with namedCurve P-256 generates an elliptic-curve key pair usable for ECDSA signatures."
+    },
+    {
+      "line": 11,
+      "family": "ecdh",
+      "why": "generateKeyPairSync('ec') with namedCurve P-256 generates an elliptic-curve key pair usable for ECDH key agreement."
+    },
+    {
+      "line": 15,
+      "family": "eddsa",
+      "why": "generateKeyPairSync('ed25519') generates an Ed25519 key pair, which is EdDSA."
+    },
+    {
+      "line": 19,
+      "family": "ecdh",
+      "why": "crypto.createECDH('prime256v1') creates an elliptic-curve Diffie-Hellman key agreement object on P-256."
+    },
+    {
+      "line": 23,
+      "family": "sha1",
+      "why": "crypto.createHash('sha1') computes a SHA-1 hash."
+    },
+    {
+      "line": 27,
+      "family": "sha2",
+      "why": "crypto.createHash('sha256') computes a SHA-256 hash, which is SHA-2."
+    },
+    {
+      "line": 32,
+      "family": "rsa-sig",
+      "why": "The algorithm option 'RS256' selects RSASSA-PKCS1-v1_5 signing with RSA."
+    },
+    {
+      "line": 32,
+      "family": "sha2",
+      "why": "The algorithm option 'RS256' names SHA-256, which is the SHA-2 hash used in the signature."
+    }
+  ]
+}
