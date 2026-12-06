@@ -175,8 +175,15 @@ Development:
 
 ```
 python -m venv .venv && .venv/bin/pip install -r requirements.txt
-.venv/bin/python -m pytest tests/ -q
+.venv/bin/python -m pytest tests/ -q      # 36 tests
+.venv/bin/python tools/mutate.py          # check the tests actually bite
 ```
+
+`tools/mutate.py` breaks one guarded fact at a time and checks the suite
+notices: it reclassifies Ed25519 as post-quantum, moves the 2035 date, deletes
+a detection pattern, falsifies the published F1 on disk, and seven others.
+Currently 10 of 10 are caught. It found one test that passed with the thing it
+guarded deleted, which is the only reason that test is now worth having.
 
 ## What this does not do
 
