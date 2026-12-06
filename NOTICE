@@ -1,0 +1,15 @@
+old-locks bundles one third-party file:
+
+  schema/cyclonedx-bom-1.6.schema.json
+
+That is the CycloneDX Bill of Materials JSON schema, version 1.6, from the
+CycloneDX specification project, which is licensed Apache-2.0:
+
+  https://github.com/CycloneDX/specification
+
+It is vendored rather than fetched at runtime so the test suite can validate
+output against the real schema offline, and so a scan never depends on a
+network call. The file is unmodified.
+
+The classification in rules/nist_ir_8547.json is derived from NIST IR 8547, a
+US government work. The citations in that file point at the primary source.

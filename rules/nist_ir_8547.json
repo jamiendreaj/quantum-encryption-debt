@@ -1,0 +1,255 @@
+{
+  "_source": {
+    "document": "NIST IR 8547, Transition to Post-Quantum Cryptography Standards",
+    "status": "Final",
+    "date_published": "October 2026",
+    "authors": "Dustin Moody, Ray Perlner, Andrew Regenscheid, Angela Robinson, David Cooper (NIST)",
+    "landing_page": "https://csrc.nist.gov/pubs/ir/8547/final",
+    "pdf": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf",
+    "tables_used": [
+      "Table 2. Quantum-vulnerable digital signature algorithms",
+      "Table 4. Quantum-vulnerable key-establishment schemes",
+      "Table 3. Post-quantum digital signature algorithms",
+      "Table 5. Post-quantum key-establishment schemes",
+      "Table 6. Block ciphers",
+      "Table 8. Hash functions and XOFs"
+    ],
+    "retrieved": "2026-12-06",
+    "note": "Every status string below is copied from the named table, not inferred. Secondary coverage of this report disagreed about whether it was final; the landing page above was checked directly and reports 'Date Published: October 2026'."
+  },
+  "statuses": {
+    "quantum_vulnerable": {
+      "label": "Quantum-vulnerable",
+      "transition": "Deprecated after 2030. Disallowed after 2035.",
+      "meaning": "Breakable by a sufficiently large quantum computer (Shor's algorithm). This is what a migration has to replace."
+    },
+    "quantum_resistant": {
+      "label": "Quantum-resistant",
+      "transition": "Approved. This is a migration target.",
+      "meaning": "A NIST post-quantum standard. Finding these is good news."
+    },
+    "not_quantum_vulnerable": {
+      "label": "Not quantum-vulnerable",
+      "transition": "No post-quantum migration required at 128-bit strength or above.",
+      "meaning": "Symmetric cryptography and hashes. IR 8547 Sec. 4.1.3 states these are 'significantly less vulnerable to known quantum attacks' and that approved symmetric primitives at 128+ bits of classical security meet at least Category 1."
+    },
+    "already_weak": {
+      "label": "Already weak, independent of quantum",
+      "transition": "Deprecated or disallowed on classical grounds.",
+      "meaning": "Broken or too short today. Worth reporting, but it is not a post-quantum finding."
+    }
+  },
+  "families": [
+    {
+      "id": "rsa-sig",
+      "name": "RSA",
+      "primitive": "signature",
+      "status": "quantum_vulnerable",
+      "parameters": ">= 112 bits of classical security strength",
+      "standard": "FIPS 186",
+      "table": "Table 2",
+      "migrate_to": [
+        "ML-DSA (FIPS 204)",
+        "SLH-DSA (FIPS 205)"
+      ]
+    },
+    {
+      "id": "ecdsa",
+      "name": "ECDSA",
+      "primitive": "signature",
+      "status": "quantum_vulnerable",
+      "parameters": ">= 112 bits of classical security strength",
+      "standard": "FIPS 186",
+      "table": "Table 2",
+      "migrate_to": [
+        "ML-DSA (FIPS 204)",
+        "SLH-DSA (FIPS 205)"
+      ]
+    },
+    {
+      "id": "eddsa",
+      "name": "EdDSA",
+      "primitive": "signature",
+      "status": "quantum_vulnerable",
+      "parameters": ">= 128 bits of classical security strength",
+      "standard": "FIPS 186",
+      "table": "Table 2",
+      "migrate_to": [
+        "ML-DSA (FIPS 204)",
+        "SLH-DSA (FIPS 205)"
+      ],
+      "note": "Covers Ed25519 and Ed448. Ed25519 being modern does not make it quantum-resistant; IR 8547 Table 2 deprecates EdDSA after 2030 like RSA and ECDSA."
+    },
+    {
+      "id": "rsa-keyest",
+      "name": "RSA",
+      "primitive": "key-establishment",
+      "status": "quantum_vulnerable",
+      "parameters": ">= 112 bits of classical security strength",
+      "standard": "SP 800-56B",
+      "table": "Table 4",
+      "migrate_to": [
+        "ML-KEM (FIPS 203)"
+      ]
+    },
+    {
+      "id": "ffdh",
+      "name": "Finite Field DH and MQV",
+      "primitive": "key-establishment",
+      "status": "quantum_vulnerable",
+      "parameters": ">= 112 bits of classical security strength",
+      "standard": "SP 800-56A",
+      "table": "Table 4",
+      "migrate_to": [
+        "ML-KEM (FIPS 203)"
+      ]
+    },
+    {
+      "id": "ecdh",
+      "name": "Elliptic Curve DH and MQV",
+      "primitive": "key-establishment",
+      "status": "quantum_vulnerable",
+      "parameters": ">= 112 bits of classical security strength",
+      "standard": "SP 800-56A",
+      "table": "Table 4",
+      "migrate_to": [
+        "ML-KEM (FIPS 203)"
+      ],
+      "note": "Covers X25519 and X448 as well as the NIST curves."
+    },
+    {
+      "id": "dsa",
+      "name": "DSA",
+      "primitive": "signature",
+      "status": "already_weak",
+      "parameters": "any",
+      "standard": "FIPS 186-5",
+      "table": "not listed",
+      "migrate_to": [
+        "ML-DSA (FIPS 204)",
+        "SLH-DSA (FIPS 205)"
+      ],
+      "note": "Deliberately NOT counted as a post-quantum finding. FIPS 186-5 withdrew DSA for signature generation, so it is already disallowed rather than deprecated after 2030. It is reported because finding it matters, under a different status."
+    },
+    {
+      "id": "ml-kem",
+      "name": "ML-KEM",
+      "primitive": "key-establishment",
+      "status": "quantum_resistant",
+      "parameters": "ML-KEM-512 / 768 / 1024",
+      "standard": "FIPS 203",
+      "table": "Table 5",
+      "migrate_to": []
+    },
+    {
+      "id": "ml-dsa",
+      "name": "ML-DSA",
+      "primitive": "signature",
+      "status": "quantum_resistant",
+      "parameters": "ML-DSA-44 / 65 / 87",
+      "standard": "FIPS 204",
+      "table": "Table 3",
+      "migrate_to": []
+    },
+    {
+      "id": "slh-dsa",
+      "name": "SLH-DSA",
+      "primitive": "signature",
+      "status": "quantum_resistant",
+      "parameters": "SLH-DSA-SHA2/SHAKE-128/192/256 [s/f]",
+      "standard": "FIPS 205",
+      "table": "Table 3",
+      "migrate_to": []
+    },
+    {
+      "id": "hash-based-sig",
+      "name": "LMS, HSS, XMSS, XMSS-MT",
+      "primitive": "signature",
+      "status": "quantum_resistant",
+      "parameters": "With SHA-256/192, SHAKE256/192, SHA-256, SHAKE256",
+      "standard": "SP 800-208",
+      "table": "Table 3",
+      "migrate_to": []
+    },
+    {
+      "id": "aes",
+      "name": "AES",
+      "primitive": "block-cipher",
+      "status": "not_quantum_vulnerable",
+      "parameters": "AES-128 / 192 / 256",
+      "standard": "FIPS 197",
+      "table": "Table 6",
+      "migrate_to": []
+    },
+    {
+      "id": "sha2",
+      "name": "SHA-2",
+      "primitive": "hash",
+      "status": "not_quantum_vulnerable",
+      "parameters": "SHA-256 and above",
+      "standard": "FIPS 180",
+      "table": "Table 8",
+      "migrate_to": []
+    },
+    {
+      "id": "sha3",
+      "name": "SHA-3",
+      "primitive": "hash",
+      "status": "not_quantum_vulnerable",
+      "parameters": "SHA3-256 and above",
+      "standard": "FIPS 202",
+      "table": "Table 8",
+      "migrate_to": []
+    },
+    {
+      "id": "sha1",
+      "name": "SHA-1",
+      "primitive": "hash",
+      "status": "already_weak",
+      "parameters": "SHA-1",
+      "standard": "FIPS 180",
+      "table": "Table 8",
+      "migrate_to": [
+        "SHA-256 (FIPS 180)",
+        "SHA3-256 (FIPS 202)"
+      ],
+      "note": "IR 8547 Table 8 gives SHA-1 under 80 bits of collision security, security category below 1, and a footnote that it is deprecated for all remaining technical applications. Classical problem, not a quantum one."
+    },
+    {
+      "id": "md5",
+      "name": "MD5",
+      "primitive": "hash",
+      "status": "already_weak",
+      "parameters": "MD5",
+      "standard": "not a NIST standard",
+      "table": "not listed",
+      "migrate_to": [
+        "SHA-256 (FIPS 180)"
+      ],
+      "note": "Never NIST-approved for security purposes and collision-broken since 2004. Reported for completeness, not as a post-quantum finding."
+    }
+  ],
+  "deadlines": [
+    {
+      "id": "nist-2030",
+      "date": "2030-12-31",
+      "applies_to": "all quantum-vulnerable public-key algorithms",
+      "requirement": "Deprecated after 2030 under NIST standards and guidelines.",
+      "source": "NIST IR 8547 Sec. 4.1.1 and 4.1.2"
+    },
+    {
+      "id": "nist-2035",
+      "date": "2035-12-31",
+      "applies_to": "all quantum-vulnerable public-key algorithms",
+      "requirement": "Disallowed after 2035 under NIST standards and guidelines.",
+      "source": "NIST IR 8547 Sec. 4.1.1 and 4.1.2"
+    },
+    {
+      "id": "omb-m-26-15-keyest",
+      "date": "2030-12-31",
+      "applies_to": "US federal high value assets, high impact systems, and other systems with highly sensitive data",
+      "requirement": "Must transition to quantum-resistant key establishment.",
+      "source": "OMB Memorandum M-26-15, cited in NIST IR 8547 Sec. 4.1.2"
+    }
+  ]
+}

@@ -1,0 +1,409 @@
+{
+  "_about": "Code patterns mapped to the algorithm families in nist_ir_8547.json. 'confidence' is honest, not decorative: high means the pattern names an algorithm directly, medium means it is a strong library convention that a determined counter-example could defeat. The grep arm uses these; the AST arm uses the same family ids so the two are comparable on one scoreboard.",
+  "python": [
+    {
+      "family": "rsa-sig",
+      "confidence": "high",
+      "kind": "import",
+      "regex": "from\\s+cryptography\\.hazmat\\.primitives\\.asymmetric\\s+import\\s+[^\\n]*\\brsa\\b"
+    },
+    {
+      "family": "rsa-sig",
+      "confidence": "high",
+      "kind": "call",
+      "regex": "\\brsa\\.generate_private_key\\s*\\("
+    },
+    {
+      "family": "rsa-sig",
+      "confidence": "high",
+      "kind": "call",
+      "regex": "\\brsa\\.RSAPrivateKey|\\brsa\\.RSAPublicKey"
+    },
+    {
+      "family": "rsa-sig",
+      "confidence": "medium",
+      "kind": "call",
+      "regex": "\\bpadding\\.(OAEP|PKCS1v15|PSS|MGF1)\\s*\\("
+    },
+    {
+      "family": "rsa-sig",
+      "confidence": "high",
+      "kind": "import",
+      "regex": "from\\s+Crypto(dome)?\\.PublicKey\\s+import\\s+[^\\n]*\\bRSA\\b|Crypto(dome)?\\.PublicKey\\.RSA"
+    },
+    {
+      "family": "rsa-sig",
+      "confidence": "high",
+      "kind": "import",
+      "regex": "Crypto(dome)?\\.(Signature\\.(pkcs1_15|pss)|Cipher\\.PKCS1_(OAEP|v1_5))"
+    },
+    {
+      "family": "rsa-sig",
+      "confidence": "high",
+      "kind": "call",
+      "regex": "\\bparamiko\\.RSAKey\\b|\\bRSAKey\\.(from_private_key|generate)"
+    },
+    {
+      "family": "rsa-sig",
+      "confidence": "high",
+      "kind": "literal",
+      "regex": "[\"'](RS256|RS384|RS512|PS256|PS384|PS512)[\"']"
+    },
+    {
+      "family": "ecdsa",
+      "confidence": "high",
+      "kind": "import",
+      "regex": "from\\s+cryptography\\.hazmat\\.primitives\\.asymmetric\\s+import\\s+[^\\n]*\\bec\\b"
+    },
+    {
+      "family": "ecdsa",
+      "confidence": "high",
+      "kind": "call",
+      "regex": "\\bec\\.ECDSA\\s*\\(|\\bec\\.generate_private_key\\s*\\("
+    },
+    {
+      "family": "ecdsa",
+      "confidence": "high",
+      "kind": "import",
+      "regex": "Crypto(dome)?\\.PublicKey\\.ECC|from\\s+Crypto(dome)?\\.Signature\\s+import\\s+[^\\n]*\\bDSS\\b"
+    },
+    {
+      "family": "ecdsa",
+      "confidence": "high",
+      "kind": "call",
+      "regex": "\\bparamiko\\.ECDSAKey\\b|\\bECDSAKey\\.(from_private_key|generate)"
+    },
+    {
+      "family": "ecdsa",
+      "confidence": "high",
+      "kind": "literal",
+      "regex": "[\"'](ES256|ES384|ES512|ES256K)[\"']"
+    },
+    {
+      "family": "ecdsa",
+      "confidence": "medium",
+      "kind": "import",
+      "regex": "^\\s*import\\s+ecdsa\\b|from\\s+ecdsa\\s+import"
+    },
+    {
+      "family": "eddsa",
+      "confidence": "high",
+      "kind": "import",
+      "regex": "from\\s+cryptography\\.hazmat\\.primitives\\.asymmetric\\s+import\\s+[^\\n]*\\b(ed25519|ed448)\\b"
+    },
+    {
+      "family": "eddsa",
+      "confidence": "high",
+      "kind": "call",
+      "regex": "\\b(ed25519|ed448)\\.Ed(25519|448)PrivateKey\\b"
+    },
+    {
+      "family": "eddsa",
+      "confidence": "high",
+      "kind": "import",
+      "regex": "from\\s+nacl\\.signing\\s+import|\\bnacl\\.signing\\.SigningKey\\b"
+    },
+    {
+      "family": "eddsa",
+      "confidence": "high",
+      "kind": "call",
+      "regex": "\\bparamiko\\.Ed25519Key\\b|\\bEd25519Key\\.(from_private_key|generate)"
+    },
+    {
+      "family": "eddsa",
+      "confidence": "high",
+      "kind": "literal",
+      "regex": "[\"']EdDSA[\"']"
+    },
+    {
+      "family": "ecdh",
+      "confidence": "high",
+      "kind": "import",
+      "regex": "from\\s+cryptography\\.hazmat\\.primitives\\.asymmetric\\s+import\\s+[^\\n]*\\b(x25519|x448)\\b"
+    },
+    {
+      "family": "ecdh",
+      "confidence": "high",
+      "kind": "call",
+      "regex": "\\b(x25519|x448)\\.X(25519|448)PrivateKey\\b|\\bec\\.ECDH\\s*\\("
+    },
+    {
+      "family": "ecdh",
+      "confidence": "high",
+      "kind": "import",
+      "regex": "from\\s+nacl\\.public\\s+import|\\bnacl\\.public\\.(Box|PrivateKey)\\b"
+    },
+    {
+      "family": "ffdh",
+      "confidence": "high",
+      "kind": "import",
+      "regex": "from\\s+cryptography\\.hazmat\\.primitives\\.asymmetric\\s+import\\s+[^\\n]*\\bdh\\b"
+    },
+    {
+      "family": "ffdh",
+      "confidence": "high",
+      "kind": "call",
+      "regex": "\\bdh\\.generate_parameters\\s*\\(|\\bdh\\.DHPrivateKey\\b"
+    },
+    {
+      "family": "dsa",
+      "confidence": "high",
+      "kind": "import",
+      "regex": "from\\s+cryptography\\.hazmat\\.primitives\\.asymmetric\\s+import\\s+[^\\n]*\\bdsa\\b|Crypto(dome)?\\.PublicKey\\.DSA"
+    },
+    {
+      "family": "dsa",
+      "confidence": "high",
+      "kind": "call",
+      "regex": "\\bdsa\\.generate_private_key\\s*\\(|\\bparamiko\\.DSSKey\\b"
+    },
+    {
+      "family": "ml-kem",
+      "confidence": "high",
+      "kind": "literal",
+      "regex": "\\bML[-_]?KEM([-_](512|768|1024))?\\b|\\bKyber(512|768|1024)?\\b"
+    },
+    {
+      "family": "ml-dsa",
+      "confidence": "high",
+      "kind": "literal",
+      "regex": "\\bML[-_]?DSA([-_](44|65|87))?\\b|\\bDilithium[235]?\\b"
+    },
+    {
+      "family": "slh-dsa",
+      "confidence": "high",
+      "kind": "literal",
+      "regex": "\\bSLH[-_]?DSA\\b|\\bSPHINCS\\+?\\b"
+    },
+    {
+      "family": "aes",
+      "confidence": "high",
+      "kind": "call",
+      "regex": "\\balgorithms\\.AES\\b|\\bAES\\.new\\s*\\(|\\bAESGCM\\s*\\(|\\bAESCCM\\s*\\("
+    },
+    {
+      "family": "sha2",
+      "confidence": "high",
+      "kind": "call",
+      "regex": "\\bhashlib\\.sha(224|256|384|512)\\s*\\(|\\bhashes\\.SHA(224|256|384|512)\\s*\\("
+    },
+    {
+      "family": "sha3",
+      "confidence": "high",
+      "kind": "call",
+      "regex": "\\bhashlib\\.sha3_(224|256|384|512)\\s*\\(|\\bhashes\\.SHA3_(224|256|384|512)\\s*\\("
+    },
+    {
+      "family": "sha1",
+      "confidence": "high",
+      "kind": "call",
+      "regex": "\\bhashlib\\.sha1\\s*\\(|\\bhashes\\.SHA1\\s*\\(|\\bhashlib\\.new\\s*\\(\\s*[\"']sha-?1[\"']"
+    },
+    {
+      "family": "md5",
+      "confidence": "high",
+      "kind": "call",
+      "regex": "\\bhashlib\\.md5\\s*\\(|\\bhashlib\\.new\\s*\\(\\s*[\"']md5[\"']"
+    },
+    {
+      "family": "sha1",
+      "confidence": "high",
+      "kind": "import",
+      "regex": "from\\s+hashlib\\s+import\\s+[^\\n]*\\bsha1\\b"
+    },
+    {
+      "family": "md5",
+      "confidence": "high",
+      "kind": "import",
+      "regex": "from\\s+hashlib\\s+import\\s+[^\\n]*\\bmd5\\b"
+    },
+    {
+      "family": "sha2",
+      "confidence": "high",
+      "kind": "import",
+      "regex": "from\\s+hashlib\\s+import\\s+[^\\n]*\\bsha(224|256|384|512)\\b"
+    },
+    {
+      "family": "sha1",
+      "confidence": "medium",
+      "kind": "call",
+      "regex": "(?<![\\w.])sha1\\s*\\("
+    },
+    {
+      "family": "md5",
+      "confidence": "medium",
+      "kind": "call",
+      "regex": "(?<![\\w.])md5\\s*\\("
+    },
+    {
+      "family": "sha1",
+      "confidence": "medium",
+      "kind": "literal",
+      "regex": "[\"'][a-z-]*hmac-sha1(-96)?[\"']"
+    },
+    {
+      "family": "aes",
+      "confidence": "high",
+      "kind": "import",
+      "regex": "from\\s+cryptography\\.hazmat\\.primitives\\.ciphers\\.aead\\s+import\\s+[^\\n]*\\bAES(GCM|CCM|SIV|OCB3)\\b"
+    }
+  ],
+  "javascript": [
+    {
+      "family": "rsa-sig",
+      "confidence": "high",
+      "kind": "literal",
+      "regex": "generateKeyPair(Sync)?\\s*\\(\\s*[\"'](rsa|rsa-pss)[\"']"
+    },
+    {
+      "family": "rsa-sig",
+      "confidence": "high",
+      "kind": "literal",
+      "regex": "[\"'](RSASSA-PKCS1-v1_5|RSA-PSS|RSA-OAEP)[\"']"
+    },
+    {
+      "family": "rsa-sig",
+      "confidence": "high",
+      "kind": "literal",
+      "regex": "[\"'](RS256|RS384|RS512|PS256|PS384|PS512)[\"']"
+    },
+    {
+      "family": "rsa-sig",
+      "confidence": "medium",
+      "kind": "call",
+      "regex": "\\bforge\\.pki\\.rsa\\b|\\bnode-forge\\b[^\\n]*rsa"
+    },
+    {
+      "family": "rsa-sig",
+      "confidence": "medium",
+      "kind": "call",
+      "regex": "\\bcrypto\\.(publicEncrypt|privateDecrypt|publicDecrypt|privateEncrypt)\\s*\\("
+    },
+    {
+      "family": "ecdsa",
+      "confidence": "high",
+      "kind": "literal",
+      "regex": "generateKeyPair(Sync)?\\s*\\(\\s*[\"'](ec|ecdsa)[\"']"
+    },
+    {
+      "family": "ecdsa",
+      "confidence": "high",
+      "kind": "literal",
+      "regex": "[\"']ECDSA[\"']"
+    },
+    {
+      "family": "ecdsa",
+      "confidence": "high",
+      "kind": "literal",
+      "regex": "[\"'](ES256|ES384|ES512|ES256K)[\"']"
+    },
+    {
+      "family": "ecdsa",
+      "confidence": "medium",
+      "kind": "import",
+      "regex": "require\\s*\\(\\s*[\"']elliptic[\"']\\s*\\)|from\\s+[\"']elliptic[\"']"
+    },
+    {
+      "family": "eddsa",
+      "confidence": "high",
+      "kind": "literal",
+      "regex": "generateKeyPair(Sync)?\\s*\\(\\s*[\"'](ed25519|ed448)[\"']"
+    },
+    {
+      "family": "eddsa",
+      "confidence": "high",
+      "kind": "literal",
+      "regex": "[\"'](Ed25519|Ed448|EdDSA)[\"']"
+    },
+    {
+      "family": "eddsa",
+      "confidence": "medium",
+      "kind": "import",
+      "regex": "require\\s*\\(\\s*[\"']tweetnacl[\"']\\s*\\)|from\\s+[\"']tweetnacl[\"']"
+    },
+    {
+      "family": "ecdh",
+      "confidence": "high",
+      "kind": "literal",
+      "regex": "generateKeyPair(Sync)?\\s*\\(\\s*[\"'](x25519|x448)[\"']"
+    },
+    {
+      "family": "ecdh",
+      "confidence": "high",
+      "kind": "literal",
+      "regex": "[\"'](ECDH|X25519|X448)[\"']"
+    },
+    {
+      "family": "ecdh",
+      "confidence": "high",
+      "kind": "call",
+      "regex": "\\bcrypto\\.createECDH\\s*\\(|\\bcrypto\\.diffieHellman\\s*\\("
+    },
+    {
+      "family": "ffdh",
+      "confidence": "high",
+      "kind": "literal",
+      "regex": "generateKeyPair(Sync)?\\s*\\(\\s*[\"'](dh|modp[0-9]+)[\"']"
+    },
+    {
+      "family": "ffdh",
+      "confidence": "high",
+      "kind": "call",
+      "regex": "\\bcrypto\\.createDiffieHellman(Group)?\\s*\\("
+    },
+    {
+      "family": "dsa",
+      "confidence": "high",
+      "kind": "literal",
+      "regex": "generateKeyPair(Sync)?\\s*\\(\\s*[\"']dsa[\"']"
+    },
+    {
+      "family": "ml-kem",
+      "confidence": "high",
+      "kind": "literal",
+      "regex": "\\bML[-_]?KEM([-_](512|768|1024))?\\b|\\bKyber(512|768|1024)?\\b|\\bX25519MLKEM768\\b"
+    },
+    {
+      "family": "ml-dsa",
+      "confidence": "high",
+      "kind": "literal",
+      "regex": "\\bML[-_]?DSA([-_](44|65|87))?\\b|\\bDilithium[235]?\\b"
+    },
+    {
+      "family": "slh-dsa",
+      "confidence": "high",
+      "kind": "literal",
+      "regex": "\\bSLH[-_]?DSA\\b|\\bSPHINCS\\+?\\b"
+    },
+    {
+      "family": "aes",
+      "confidence": "high",
+      "kind": "literal",
+      "regex": "[\"']aes-(128|192|256)-(gcm|cbc|ctr|ccm)[\"']|[\"']AES-(GCM|CBC|CTR|KW)[\"']"
+    },
+    {
+      "family": "sha2",
+      "confidence": "high",
+      "kind": "literal",
+      "regex": "createHash\\s*\\(\\s*[\"']sha(224|256|384|512)[\"']|[\"']SHA-(256|384|512)[\"']"
+    },
+    {
+      "family": "sha3",
+      "confidence": "high",
+      "kind": "literal",
+      "regex": "createHash\\s*\\(\\s*[\"']sha3-(256|384|512)[\"']"
+    },
+    {
+      "family": "sha1",
+      "confidence": "high",
+      "kind": "literal",
+      "regex": "createHash\\s*\\(\\s*[\"']sha1[\"']|[\"']SHA-1[\"']"
+    },
+    {
+      "family": "md5",
+      "confidence": "high",
+      "kind": "literal",
+      "regex": "createHash\\s*\\(\\s*[\"']md5[\"']"
+    }
+  ]
+}

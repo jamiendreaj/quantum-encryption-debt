@@ -1,0 +1,7 @@
+# The scanner itself needs nothing but the standard library. That is deliberate:
+# a tool people run against their own source should not ask them to install a
+# dependency tree first.
+#
+# These are for development only.
+jsonschema==4.25.1
+pytest==8.4.2
