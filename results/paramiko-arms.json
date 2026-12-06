@@ -1,0 +1,12 @@
+{
+  "target": "paramiko",
+  "python_files": 70,
+  "grep": 149,
+  "parser": 332,
+  "agree": 139,
+  "grep_only": 10,
+  "parser_only": 193,
+  "grep_only_families": {
+    "ml-kem": 10
+  }
+}

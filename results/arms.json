@@ -1,0 +1,37 @@
+{
+  "corpus": {
+    "occurrences": 25,
+    "files": [
+      "corpus/javascript/node_crypto.js",
+      "corpus/python/pyca_basic.py",
+      "corpus/python/tricky_aliases.py"
+    ],
+    "decoy_lines": 9
+  },
+  "arms": {
+    "grep": {
+      "found": 26,
+      "truth": 25,
+      "true_positives": 22,
+      "false_positives": 4,
+      "false_negatives": 3,
+      "precision": 0.8462,
+      "recall": 0.88,
+      "f1": 0.8627,
+      "false_positives_on_decoy_lines": 4,
+      "unparsed_files": []
+    },
+    "ast": {
+      "found": 25,
+      "truth": 25,
+      "true_positives": 25,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "false_positives_on_decoy_lines": 0,
+      "unparsed_files": []
+    }
+  }
+}

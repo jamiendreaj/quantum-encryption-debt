@@ -115,8 +115,49 @@ def m_delete_provenance():
 
 def m_stale_results_file():
     def f(d):
-        d["f1"] = 0.999
-    edit_json("results/grep-arm.json", f)
+        d["arms"]["grep"]["f1"] = 0.999
+    edit_json("results/arms.json", f)
+
+
+# -- the parser arm: revert each fix that comparing arms on real code forced --
+
+def m_forget_the_mlkem_module():
+    """The worst possible failure: reporting no post-quantum cryptography in a
+    file that has it."""
+    def f(d):
+        d["python"].pop("cryptography.hazmat.primitives.asymmetric.mlkem", None)
+    edit_json("rules/qualified_names.json", f)
+
+
+def m_let_ecdh_be_swallowed_by_ecdsa():
+    def f(d):
+        d["python"].pop("cryptography.hazmat.primitives.asymmetric.ec.ECDH", None)
+    edit_json("rules/qualified_names.json", f)
+
+
+def m_treat_optional_import_as_a_rebind():
+    edit_text("src/scan_ast.py",
+              "        if isinstance(node.value, ast.Constant) and node.value.value is None:\n"
+              "            self.generic_visit(node)\n            return\n", "")
+
+
+def m_walk_into_a_matched_chain():
+    edit_text("src/scan_ast.py",
+              '                self._add(node.lineno, fam, "call")\n                return\n',
+              '                self._add(node.lineno, fam, "call")\n')
+
+
+def m_report_collection_line_instead_of_element_line():
+    edit_text("src/scan_ast.py",
+              "            return [(e.value, e.lineno) for e in node.elts",
+              "            return [(e.value, node.lineno) for e in node.elts")
+
+
+def m_drop_the_unparseable_guard():
+    """Returning no findings for a file that could not be parsed reports a
+    clean bill of health the tool has not earned."""
+    edit_text("src/scan_ast.py",
+              "        except SyntaxError:\n", "        except SyntaxError:\n            return []\n")
 
 
 MUTATIONS = [
@@ -130,6 +171,12 @@ MUTATIONS = [
     ("a decoy line also labelled as real", m_decoy_also_labelled_real),
     ("the NIST source URL emptied", m_delete_provenance),
     ("the published F1 on disk falsified", m_stale_results_file),
+    ("the ML-KEM module forgotten by the parser", m_forget_the_mlkem_module),
+    ("ec.ECDH swallowed by the ECDSA prefix", m_let_ecdh_be_swallowed_by_ecdsa),
+    ("an optional import treated as a rebind", m_treat_optional_import_as_a_rebind),
+    ("a matched attribute chain walked into", m_walk_into_a_matched_chain),
+    ("a tuple element reported on the tuple's line", m_report_collection_line_instead_of_element_line),
+    ("an unparseable file reported as clean", m_drop_the_unparseable_guard),
 ]
 
 

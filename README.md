@@ -65,49 +65,99 @@ Two deliberate choices in that file:
 
 ## How well does it actually work
 
-The scanner is graded against a hand-labelled corpus: 25 occurrences across
+Both arms are graded against a hand-labelled corpus: 25 occurrences across
 three files, plus 9 decoy lines that mention an algorithm without using it,
 which exist to catch a scanner inflating its score on comments and docstrings.
-Labels were written by reading the files, not by running the tool, because
-grading against its own output would only prove it agrees with itself.
+Labels were written by reading the files, not by running either arm, because
+grading against its own output would only prove a tool agrees with itself.
 
-**Arm 1, text search (regular expressions over raw source):**
+| arm | precision | recall | F1 | wrong | missed |
+|---|---|---|---|---|---|
+| **grep**, regular expressions over raw text | 0.846 | 0.880 | **0.863** | 4 | 3 |
+| **parser**, Python AST with resolved imports | 1.000 | 1.000 | **1.000** | 0 | 0 |
+
+Reproduce with `python src/grade.py --detail`. Figures are stored in
+[`results/arms.json`](results/arms.json) and a test fails if a fresh run
+disagrees with them, so a published number cannot drift quietly.
+
+### The 1.000 is a warning, not a result
+
+A perfect score means **the corpus is too easy and is exhausted as a way to
+separate the arms.** The same person wrote the corpus and the parser, which is
+exactly the setup in which a perfect score proves nothing. It is reported
+because hiding it would be worse, not because the parser is finished.
+
+What the corpus did do is explain the cheap arm's failures, and they are
+structural rather than random:
+
+- Everything grep **missed** was an aliased import: `from ... import rsa as _pk`
+  then `_pk.generate_private_key(...)`. The algorithm is never spelled at the
+  call site, so a text search cannot see it.
+- Everything grep got **wrong** was prose: a comment describing a call that had
+  been deleted, a docstring naming ML-KEM as a future plan.
+
+The parser fixes both by construction, which is the honest reason it wins here,
+and is also why beating it needs a harder corpus rather than a better score.
+
+### What a real codebase said instead
+
+So both arms were run over paramiko, which neither was tuned against. 70 Python
+files:
 
 | | |
 |---|---|
-| precision | 0.846 |
-| recall | 0.880 |
-| F1 | **0.863** |
-| wrong hits | 4, all four on decoy lines |
-| missed | 3, all three aliased imports |
+| grep found | 149 |
+| parser found | **332** |
+| both agreed | 139 |
+| parser only | 193 |
+| grep only | 10, every one of them a comment or docstring |
 
-Reproduce with `python src/grade.py`. The figures are stored in
-[`results/grep-arm.json`](results/grep-arm.json) and a test fails if a fresh
-run disagrees with them, so the published number cannot drift quietly.
+The parser finds **2.2 times more** on real code, and the only things the cheap
+arm sees that it does not are prose. That is a far more useful result than the
+corpus score, and it is the number worth quoting.
 
-The failure modes are not random, which is the interesting part:
+### Comparing the arms found four bugs in the better one
 
-- Everything it **missed** was an aliased import: `from ... import rsa as _pk`,
-  then `_pk.generate_private_key(...)`. The algorithm is never spelled at the
-  call site, so a text search cannot see it.
-- Everything it got **wrong** was prose: a comment describing a call that was
-  removed, a docstring mentioning ML-KEM as a future plan.
+This is the part worth keeping. Every disagreement on paramiko was checked by
+hand, and in four cases the parser was wrong:
 
-Both are limits of not parsing the code, and both are what the next arm is for.
+1. **It reported no post-quantum cryptography in a file that plainly had it.**
+   paramiko reaches ML-KEM through `from ... .asymmetric import mlkem`, which
+   the rules did not list. A scanner saying "nothing here" about a file that
+   has something is the worst failure this tool can have.
+2. **It named elliptic-curve key agreement as a signature algorithm.** The
+   `ec` module maps to ECDSA and the shorter prefix was swallowing `ec.ECDH`.
+   Both are quantum-vulnerable on the same timeline, so the count was right and
+   the algorithm name was wrong, which is the kind of error a headline hides.
+3. **It went blind to optionally imported modules.** The `try: import x /
+   except ImportError: x = None` idiom is everywhere, and treating the `None`
+   fallback as a rebind lost real X25519 usage in paramiko's own test suite.
+4. **It pointed at the wrong line.** A multi-line tuple has one line number in
+   the AST, so every algorithm in paramiko's MAC list was reported on the
+   tuple's opening line.
 
-### Arms not built yet
+A fifth, found by the regression test written for the second: a matched
+attribute chain was also being walked into, so `ec.ECDH()` reported both ECDH
+and ECDSA on one line.
 
-- **Arm 2, AST parsing.** Resolve imports and aliases, ignore comments and
-  docstrings. Should fix all 7 errors above. Not yet written.
-- **Arm 3, an LLM.** Same corpus, same scoreboard, and a real cost per
-  thousand files, so the question "is the model worth it over text search"
-  gets an answer with a number attached rather than a vibe.
+None of these were visible from the corpus, where the parser scored 1.000. They
+were visible only because a worse arm disagreed with a better one on real code.
+That is the argument for keeping the baseline rather than deleting it once
+something better exists, and each one now has a regression test in
+[`tests/test_ast_arm.py`](tests/test_ast_arm.py).
 
-The honest expectation, written down before the measurement: text search will
-be close enough that the model is hard to justify on these three files, and the
-gap will open up on real repositories where crypto is reached through a project's
-own wrapper rather than the library directly. If that turns out to be wrong, the
-reason goes here next to it.
+### Arm 3, the model, not built yet
+
+Same corpus, same scoreboard, plus a real cost per thousand files, so "is a
+model worth it over text search" gets an answer with a number attached.
+
+The prediction, written down first: on a corpus this size the model will not
+beat the parser, because the parser is exactly correct on resolvable names and
+a model cannot be more than exactly correct. It should win only where static
+resolution is impossible, which is the limitation listed below, where crypto is
+reached through a project's own wrapper and the algorithm is chosen elsewhere.
+If a model does beat the parser on resolvable names, that is a bug in the
+parser rather than a win for the model, and it goes here with the reason.
 
 ## Output: a CycloneDX 1.6 CBOM
 
@@ -136,21 +186,25 @@ integer in a machine-readable document is not.
 ## Tried on a real codebase
 
 Against [paramiko](https://github.com/paramiko/paramiko), the Python SSH
-library, 70 source files:
+library, 70 source files, using the default parser arm:
 
 | | |
 |---|---|
-| quantum-vulnerable | 103 |
-| weak already (SHA-1, MD5) | 18 |
-| already post-quantum | 10 |
-| fine, no action | 18 |
-| **total findings** | **149** |
+| quantum-vulnerable | 248 |
+| weak already (SHA-1, MD5) | 38 |
+| already post-quantum | 6 |
+| fine, no action | 40 |
+| **total findings** | **332** |
 
 Which is what an SSH library should look like: RSA, ECDSA and Ed25519 host
-keys, elliptic-curve key exchange. The 10 post-quantum hits are real and are
-the more interesting result, because paramiko has already shipped an
-ML-KEM-768 with X25519 hybrid key exchange. The migration this tool measures
-is not hypothetical; it has started.
+keys, elliptic-curve key exchange. The post-quantum hits are real and are the
+more interesting result, because paramiko has already shipped an ML-KEM-768
+with X25519 hybrid key exchange. The migration this tool measures is not
+hypothetical; it has started.
+
+The cheap arm reports 149 findings on the same repository and 10 post-quantum
+hits, all 10 of which are comments. The parser reports 6, all of which are
+code. More findings and fewer of them prose, in the same pass.
 
 ## Usage
 
@@ -159,15 +213,24 @@ Python 3.9 or newer. The scanner itself needs nothing but the standard library.
 ```
 git clone https://github.com/jamiendreaj/old-locks
 cd old-locks
-python src/cli.py /path/to/repo                     # report
-python src/cli.py /path/to/repo --show 3            # with example lines
-python src/cli.py /path/to/repo --cbom crypto.json  # CycloneDX 1.6 output
+python src/cli.py /path/to/repo                       # report, parser arm
+python src/cli.py /path/to/repo --arm grep            # the baseline, to compare
+python src/cli.py /path/to/repo --show 3              # with example lines
+python src/cli.py /path/to/repo --cbom crypto.json    # CycloneDX 1.6 output
 python src/cli.py /path/to/repo --fail-on-vulnerable  # exit 1, for CI
-python src/grade.py                                 # reproduce the scores
+python src/grade.py --detail                          # reproduce the scores
 ```
 
+The default arm is the parser, with a per-file fallback to text search, so one
+file with a syntax error does not drop the whole repository to the weaker arm.
+Files the parser could not read are listed in the report rather than counted as
+clean. `--arm grep` runs the measured baseline, kept so the two can be compared
+on your own code, which is how four bugs in the parser were found.
+
 Languages: Python and JavaScript, including TypeScript, JSX and the `.mjs` and
-`.cjs` forms. Files are taken from `git ls-files` when the target is a git
+`.cjs` forms. The parser arm is a real AST for Python only; for JavaScript it
+strips comments and then applies the baseline's patterns, which fixes comment
+false positives without claiming a parser. Files are taken from `git ls-files` when the target is a git
 repository, so `.gitignore` is honoured and a committed virtualenv is not
 scanned and reported as your problem.
 
@@ -175,7 +238,7 @@ Development:
 
 ```
 python -m venv .venv && .venv/bin/pip install -r requirements.txt
-.venv/bin/python -m pytest tests/ -q      # 36 tests
+.venv/bin/python -m pytest tests/ -q      # 51 tests
 .venv/bin/python tools/mutate.py          # check the tests actually bite
 ```
 
@@ -194,8 +257,9 @@ than no tool.
   certificates on disk, not what your load balancer actually negotiates. A
   clean report here does not mean a clean system.
 - **It will miss crypto reached through your own wrapper.** If your code calls
-  `our_crypto.sign(...)` and the algorithm is chosen three files away, no arm
-  of this tool currently follows that.
+  `our_crypto.sign(...)` and the algorithm is chosen three files away, neither
+  arm follows that. The parser resolves names within one file; it does not
+  resolve across modules. This is the specific gap arm 3 is meant to probe.
 - **It cannot see key sizes reliably,** so it cannot tell RSA-2048 from
   RSA-4096. IR 8547 deprecates both after 2030, so for the headline question
   this does not change the answer, but it does mean the tool cannot rank by
