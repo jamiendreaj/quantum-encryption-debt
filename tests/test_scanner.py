@@ -17,12 +17,19 @@ T = Taxonomy()
 
 
 def test_one_finding_per_line_and_family():
-    """Several patterns match the same RSA import. Without de-duplication the
-    headline count inflates for free."""
-    text = "from cryptography.hazmat.primitives.asymmetric import rsa\n"
+    """Without de-duplication the headline count inflates for free.
+
+    The line below matches four patterns: an import and a bare call for each of
+    SHA-1 and MD5. The honest answer is two findings, not four. An earlier
+    version of this test used a line matching only one pattern per family, so
+    it passed with the de-duplication deleted; a mutation run caught that,
+    which is the only reason this version exists.
+    """
+    text = 'from hashlib import sha1, md5; a = sha1(b""); b = md5(b"")\n'
     hits = scan_grep.scan_text(text, "python", T, "x.py")
     keys = [(h.line, h.family) for h in hits]
-    assert len(keys) == len(set(keys))
+    assert len(keys) == len(set(keys)), "duplicated findings: %s" % keys
+    assert sorted(f for _, f in keys) == ["md5", "sha1"], keys
 
 
 def test_a_vendored_dependency_is_not_scanned(tmp_path):
